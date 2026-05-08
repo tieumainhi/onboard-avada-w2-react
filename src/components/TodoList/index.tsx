@@ -11,7 +11,7 @@ import {
     Text,
     TextField
 } from "@shopify/polaris";
-import { DeleteIcon } from "@shopify/polaris-icons";
+import { DeleteIcon, MinusCircleIcon } from "@shopify/polaris-icons";
 import { STORAGE_KEY } from "../../const";
 
 type Todo = {
@@ -131,9 +131,18 @@ const TodoList = () => {
                         Todoes
                     </Text>
                     {selectedCount > 0 ? (
-                        <Text as="p" variant="bodySm">
-                            {selectedCount} selected
-                        </Text>
+                        <InlineStack gap="100" blockAlign="center">
+                            <Button
+                                icon={MinusCircleIcon}
+                                size="slim"
+                                variant="tertiary"
+                                onClick={() => setSelectedIds([])}
+                                accessibilityLabel="Clear selected items"
+                            />
+                            <Text as="p" variant="bodySm" tone="subdued">
+                                {selectedCount} selected
+                            </Text>
+                        </InlineStack>
                     ) : (
                         <Text as="p" variant="bodySm" tone="subdued">
                             {todoSummary}

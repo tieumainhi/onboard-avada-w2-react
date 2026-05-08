@@ -1,7 +1,5 @@
 import React, { useState, useCallback } from "react";
-import { NotificationIcon } from "@shopify/polaris-icons";
 import logoUrl from "../../assets/logo.png";
-import avatar from "../../assets/avatar.png";
 import { TopBar, ActionList, Icon, Frame, Text } from "@shopify/polaris";
 import { ArrowLeftIcon, QuestionCircleIcon } from "@shopify/polaris-icons";
 
@@ -49,11 +47,11 @@ const Header: React.FC = () => {
                     items: [{ content: "Community forums" }]
                 }
             ]}
-            name="Stellar Interiors"
+            name="Dharma"
+            detail="Jaded Pixel"
             initials="D"
             open={isUserMenuOpen}
             onToggle={toggleIsUserMenuOpen}
-            avatar={avatar}
         />
     );
 
