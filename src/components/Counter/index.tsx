@@ -1,24 +1,23 @@
 import { useState } from "react";
+import { Button, Card, InlineStack, Text } from "@shopify/polaris";
 
 const Counter = () => {
     const [count, setCount] = useState(0);
 
     return (
-        <section className="card" aria-labelledby="counter-title">
-            <h2 id="counter-title">Counter</h2>
-            <p className="muted">Current value: {count}</p>
-            <div className="controls">
-                <button type="button" onClick={() => setCount((prev) => prev - 1)}>
-                    -
-                </button>
-                <button type="button" onClick={() => setCount(0)}>
-                    Reset
-                </button>
-                <button type="button" onClick={() => setCount((prev) => prev + 1)}>
-                    +
-                </button>
-            </div>
-        </section>
+        <Card>
+            <Text as="h2" variant="headingMd">
+                Counter
+            </Text>
+            <Text as="p" variant="bodyMd">
+                Current value: {count}
+            </Text>
+            <InlineStack gap="200" align="start">
+                <Button onClick={() => setCount((prev) => prev - 1)}>-</Button>
+                <Button onClick={() => setCount(0)}>Reset</Button>
+                <Button onClick={() => setCount((prev) => prev + 1)}>+</Button>
+            </InlineStack>
+        </Card>
     );
 };
 

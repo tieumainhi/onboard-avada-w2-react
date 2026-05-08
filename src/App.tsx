@@ -1,40 +1,29 @@
-import "./App.css";
+import "@shopify/polaris/build/esm/styles.css";
 import TodoList from "./components/TodoList";
-import Counter from "./components/Counter";
-import { useFetch } from "./hooks/useFetch";
-import { USERS_ENDPOINT } from "./const";
-
-type User = {
-    id: number;
-    name: string;
-    email: string;
-};
+import UsersTable from "./components/UsersTable";
+import Header from "./components/Header";
+import { BlockStack, Card, Layout, Page } from "@shopify/polaris";
 
 function App() {
-    const { data: users, isLoading, error } = useFetch<User[]>(USERS_ENDPOINT);
-
     return (
-        <main className="app-grid">
-            <Counter />
-            <TodoList />
-            <section className="card" aria-labelledby="users-title">
-                <h2 id="users-title">Users (from useFetch)</h2>
+        <Page fullWidth>
+            <BlockStack gap="400">
+                <Header />
+                <Layout>
+                    <Layout.Section variant="oneHalf">
+                        <Card>
+                            <TodoList />
+                        </Card>
+                    </Layout.Section>
 
-                {isLoading && <p className="muted">Loading users...</p>}
-                {error && <p className="error">Error: {error}</p>}
-
-                {!isLoading && !error && users && (
-                    <ul className="users-list">
-                        {users.map((user) => (
-                            <li key={user.id}>
-                                <strong>{user.name}</strong>
-                                <span>{user.email}</span>
-                            </li>
-                        ))}
-                    </ul>
-                )}
-            </section>
-        </main>
+                    <Layout.Section variant="oneHalf">
+                        <Card>
+                            <UsersTable />
+                        </Card>
+                    </Layout.Section>
+                </Layout>
+            </BlockStack>
+        </Page>
     );
 }
 
