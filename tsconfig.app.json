@@ -4,7 +4,7 @@
         "target": "es2023",
         "lib": ["ES2023", "DOM"],
         "module": "esnext",
-        "types": ["vite/client"],
+        "types": ["vite/client", "preact"],
         "skipLibCheck": true,
 
         /* Bundler mode */
@@ -14,6 +14,13 @@
         "moduleDetection": "force",
         "noEmit": true,
         "jsx": "react-jsx",
+        "jsxImportSource": "preact",
+        "paths": {
+            "react": ["./node_modules/preact/compat/"],
+            "react-dom": ["./node_modules/preact/compat/"],
+            "react/jsx-runtime": ["./node_modules/preact/jsx-runtime"],
+            "react-dom/*": ["./node_modules/preact/compat/*"]
+        },
 
         /* Linting */
         "noUnusedLocals": true,
